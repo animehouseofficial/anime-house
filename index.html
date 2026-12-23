@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>Anime House — Your Anime Tracker</title>
+<style>
+:root{--bg:#090b12;--panel:#111522;--panel2:#171d2d;--line:#252d40;--text:#f4f6fb;--muted:#9ba6bd;--accent:#9b7bff;--accent2:#48d7c5;--danger:#ff6685}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#28204b 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:24px clamp(18px,5vw,64px) 18px;border-bottom:1px solid #ffffff12;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#4b3a9e);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 30px #8064ff55}
+h1{font-size:23px;letter-spacing:.2px;margin:0}.tag{color:var(--muted);font-size:12px;margin-top:2px}
+.header-right{color:var(--muted);font-size:12px}.wrap{max-width:1400px;margin:auto;padding:28px clamp(16px,5vw,64px) 60px}
+.hero{padding:25px 26px;border:1px solid #8f79ff44;border-radius:22px;background:linear-gradient(110deg,#211b3cdd,#111827ee 65%,#12313a88);margin-bottom:22px}
+.eyebrow{color:#c2b5ff;font-size:11px;letter-spacing:2px;text-transform:uppercase;font-weight:800}.hero h2{font-size:clamp(25px,4vw,38px);margin:7px 0 4px}.hero p{margin:0;color:#bdc5d7;max-width:650px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 26px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.stat b{display:block;font-size:25px}.stat span{color:var(--muted);font-size:12px}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 18px}.search{flex:1;min-width:210px}
+input,select{background:#111522;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:12px 13px;font:inherit;outline:none}input:focus,select:focus{border-color:var(--accent)}
+.toolbar select{min-width:145px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:18px 0 13px}.section-head h3{margin:0;font-size:19px}.section-head small{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{overflow:hidden;border-radius:17px;border:1px solid var(--line);background:var(--panel);transition:.2s;min-width:0}.card:hover{transform:translateY(-3px);border-color:#8069db}
+.poster{height:245px;background:linear-gradient(135deg,#252b40,#151927);position:relative;overflow:hidden}.poster img{width:100%;height:100%;object-fit:cover;display:block}.poster-fallback{height:100%;display:grid;place-items:center;color:#c5baff;font-size:40px}
+.pill{position:absolute;top:10px;left:10px;background:#080a12dd;border:1px solid #ffffff22;padding:4px 8px;border-radius:30px;font-size:10px;color:#e8e2ff}
+.card-body{padding:13px}.card h4{font-size:14px;line-height:1.35;margin:0 0 7px;min-height:38px}.meta{font-size:11px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap}
+.progress-line{height:6px;background:#272d3d;border-radius:8px;overflow:hidden;margin:12px 0 6px}.progress-line i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:8px}
+.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+.card-actions{display:flex;gap:7px;margin-top:12px}.btn{border:0;border-radius:9px;padding:8px 10px;background:#292443;color:#e8e1ff;font-weight:700;font-size:11px;cursor:pointer}.btn:hover{filter:brightness(1.2)}.btn.secondary{background:#1d2935;color:#a8e8df}.rating{color:#ffd36b;font-size:12px;margin-top:8px}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:35px;text-align:center;color:var(--muted);grid-column:1/-1}
+footer{margin-top:35px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;text-align:center}
+dialog{width:min(440px,calc(100% - 28px));background:#111522;color:var(--text);border:1px solid #41405d;border-radius:18px;padding:22px;box-shadow:0 25px 80px #000b}dialog::backdrop{background:#02030acc}
+dialog h3{margin:0 0 14px}dialog label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}dialog input,dialog select{width:100%}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+@media(max-width:650px){.stats{grid-template-columns:repeat(2,1fr)}.poster{height:220px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card h4{font-size:12px}.wrap{padding-top:18px}}
+@media(max-width:370px){.grid{grid-template-columns:1fr}.poster{height:260px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">✦</div><div><h1>Anime House</h1><div class="tag">YOUR PERSONAL ANIME TRACKER</div></div></div><div class="header-right">✦ Dark Anime Theme&nbsp; · &nbsp;Your watchlist</div></header>
+<main class="wrap">
+<section class="hero"><div class="eyebrow">Welcome back, otaku</div><h2>Your anime universe.</h2><p>Keep track of what you watch, pick up where you left off, and rate your favourites — all in one place.</p></section>
+<section class="stats">
+<div class="stat"><b id="animeCount">0</b><span>Anime in library</span></div>
+<div class="stat"><b id="episodeCount">0</b><span>Episodes completed</span></div>
+<div class="stat"><b id="completedCount">0</b><span>Completed titles</span></div>
+<div class="stat"><b id="ratedCount">0</b><span>Titles rated</span></div>
+</section>
+<div class="section-head"><h3>My Anime Library</h3><small id="resultCount"></small></div>
+<div class="toolbar">
+<input class="search" id="search" type="search" placeholder="⌕  Search anime..." aria-label="Search anime">
+<select id="audioFilter" aria-label="Filter by audio"><option value="">All audio</option><option>Hindi Dub</option><option>Multi-Audio</option></select>
+<select id="statusFilter" aria-label="Filter by status"><option value="">All progress</option><option value="watching">Watching</option><option value="completed">Completed</option><option value="unstarted">Not started</option></select>
+<select id="sortFilter" aria-label="Sort anime"><option value="az">Name A–Z</option><option value="recent">Recently watched</option><option value="rating">Highest rated</option></select>
+</div>
+<div class="grid" id="animeGrid"></div>
+<footer>Anime House · Your personal tracker<br>Progress and ratings you change here are saved in this browser on this device.</footer>
+</main>
+<dialog id="editDialog">
+<form method="dialog" id="editForm">
+<h3 id="dialogTitle">Update anime</h3>
+<label for="seasonInput">Season</label><input id="seasonInput" type="number" min="0" value="1">
+<label for="episodeInput">Episode reached</label><input id="episodeInput" type="number" min="0" value="0">
+<label for="ratingInput">Your rating (0–10)</label><input id="ratingInput" type="number" min="0" max="10" step=".5" placeholder="e.g. 9">
+<label for="statusInput">Status</label><select id="statusInput"><option value="watching">Watching</option><option value="completed">Completed</option><option value="unstarted">Not started</option></select>
+<div class="modal-actions"><button class="btn secondary" type="button" id="cancelBtn">Cancel</button><button class="btn" type="submit">Save changes</button></div>
+</form>
+</dialog>
+<script>
+const imported = {"app": "dango-tr", "version": 1, "exported": 1798063911, "state": {"library": {}, "history": {"15611:60004": {"post_id": 15611, "episode_id": 60004, "season": 1, "episode": 12, "position": 65, "duration": 1440, "completed": false, "updated": 1798063741, "ep": {"id": 60004, "season": 1, "episode": 12, "label": "S1 E12", "name": "Satisfy", "still": "https://image.tmdb.org/t/p/w300/eRwpiYKpiK9s4L8kWSzrhbFQmht.jpg", "url": "https://animedekho.tv/episode/overgeared-1x12/"}}, "4959:60045": {"post_id": 4959, "episode_id": 60045, "season": 18, "episode": 391, "position": 1150, "duration": 1380, "completed": true, "updated": 1798044570}, "4959:60046": {"post_id": 4959, "episode_id": 60046, "season": 18, "episode": 392, "position": 1170, "duration": 1380, "completed": true, "updated": 1798045751}, "4959:60047": {"post_id": 4959, "episode_id": 60047, "season": 18, "episode": 393, "position": 1185, "duration": 1380, "completed": true, "updated": 1798046939}, "4959:61370": {"post_id": 4959, "episode_id": 61370, "season": 19, "episode": 394, "position": 25, "duration": 1380, "completed": false, "updated": 1798046972, "ep": {"id": 61370, "season": 19, "episode": 394, "label": "S19 E394", "name": "The New Chunin Exams", "still": "https://image.tmdb.org/t/p/w300/hB7QC9RYTkB6kPDDOs7d66XJq06.jpg", "url": "https://animedekho.tv/episode/naruto-shippuden-19x394/"}}, "3329:60097": {"post_id": 3329, "episode_id": 60097, "season": 2, "episode": 9, "position": 0, "duration": 1440, "completed": false, "updated": 1798047195, "ep": {"id": 60097, "season": 2, "episode": 9, "label": "S2 E9", "name": "Acting Detective", "still": "https://image.tmdb.org/t/p/w300/cTwc0TpuiKjuNc4Q5DTP2zaqIM7.jpg", "url": "https://animedekho.tv/episode/the-detective-is-already-dead-2x9/"}}, "15751:59850": {"post_id": 15751, "episode_id": 59850, "season": 1, "episode": 12, "position": 1390, "duration": 1440, "completed": true, "updated": 1798049909, "ep": {"id": 59850, "season": 1, "episode": 12, "label": "S1 E12", "name": "By Taking Your Time and Working Carefully, You Can Handle Dangerous Monsters, and You Can Even Mend Friendships That Were About to End! With My Enchantments, Of Course!", "still": "https://image.tmdb.org/t/p/w300/aTRifeRroLgp5f2kM2eKwq9rQCT.jpg", "url": "https://animedekho.tv/episode/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life-1x12/"}}, "15751:59849": {"post_id": 15751, "episode_id": 59849, "season": 1, "episode": 11, "position": 1280, "duration": 1440, "completed": true, "updated": 1798048513}, "8121:59837": {"post_id": 8121, "episode_id": 59837, "season": 4, "episode": 12, "position": 50, "duration": 1500, "completed": true, "updated": 1798050278}, "8121:59896": {"post_id": 8121, "episode_id": 59896, "season": 4, "episode": 13, "position": 0, "duration": 1500, "completed": true, "updated": 1798052047}, "8121:60019": {"post_id": 8121, "episode_id": 60019, "season": 4, "episode": 14, "position": 1285, "duration": 1500, "completed": true, "updated": 1798053343}, "8121:60086": {"post_id": 8121, "episode_id": 60086, "season": 4, "episode": 15, "position": 1340, "duration": 1500, "completed": true, "updated": 1798054693}, "8121:60212": {"post_id": 8121, "episode_id": 60212, "season": 4, "episode": 16, "position": 1580, "duration": 1500, "completed": true, "updated": 1798056283}, "8121:61125": {"post_id": 8121, "episode_id": 61125, "season": 4, "episode": 17, "position": 1405, "duration": 1500, "completed": true, "updated": 1798057716}, "8121:61150": {"post_id": 8121, "episode_id": 61150, "season": 4, "episode": 18, "position": 0, "duration": 1500, "completed": true, "updated": 1798059071}, "8121:57676": {"post_id": 8121, "episode_id": 57676, "season": 0, "episode": 1, "position": 145, "duration": 1500, "completed": false, "updated": 1798061541, "ep": {"id": 57676, "season": 0, "episode": 1, "label": "Special E1", "name": "Memory Snow (Watch After S1 Episode 06)", "still": "https://image.tmdb.org/t/p/w300/4wcj0N2D1Y70ADVjNRsqfQhQEGN.jpg", "url": "https://animedekho.tv/episode/rezero-starting-life-in-another-world-specials-1/"}}, "8121:61151": {"post_id": 8121, "episode_id": 61151, "season": 4, "episode": 19, "position": 2205, "duration": 1500, "completed": true, "updated": 1798061288}}, "titles": {"1838": {"id": 1838, "type": "series", "title": "DARLING in the FRANXX", "url": "https://animedekho.tv/series/darling-in-the-franxx/", "poster": "https://image.tmdb.org/t/p/w342/rR8HgnD9tqFaSiJ69FpruHo9Gm9.jpg", "backdrop": "https://image.tmdb.org/t/p/w1280/tKh3pc5MEjCIGV7hSJX76qi8aGA.jpg", "year": 2018, "rating": 9.7, "audio": "Multi-Audio", "runtime": 24, "genres": ["Action", "Anime", "Crunchyroll", "Drama", "Hindi Dub", "Mecha", "Psychological", "Romance", "Sci-Fi", "Tamil", "Telugu"], "total": 24}, "3329": {"id": 3329, "type": "series", "title": "The Detective Is Already Dead", "url": "https://animedekho.tv/series/the-detective-is-already-dead/", "poster": "https://image.tmdb.org/t/p/w342/8gCOlj0bXa2cQnXSl4wRX5tVIA0.jpg", "backdrop": "https://image.tmdb.org/t/p/w1280/aqETSDXdeYqcD1PPd2WBfeWtoct.jpg", "year": 2021, "rating": 9.3, "audio": "Hindi Dub", "runtime": 24, "genres": ["Anime", "Comedy", "Crunchyroll", "Detective", "Drama", "Hindi Dub", "Mystery", "Romance", "Supernatural"], "total": 21}, "4959": {"id": 4959, "type": "series", "title": "Naruto Shippūden", "url": "https://animedekho.tv/series/aruto-hippuden/", "poster": "https://image.tmdb.org/t/p/w342/rXD6lcg6zhRE8NDRVlQPNkViC3s.jpg", "backdrop": "https://image.tmdb.org/t/p/w1280/9Q1B5YrFccWwhWf3hw8F3ADiQtL.jpg", "year": 2007, "rating": 9.6, "audio": "Multi-Audio", "runtime": 23, "genres": ["Action", "Adventure", "Anime", "Comedy", "Drama", "Fantasy", "Hindi Dub", "Malayalam", "Martial Arts", "Shounen", "Supernatural", "Tamil"], "total": 399}, "8121": {"id": 8121, "type": "series", "title": "Re:ZERO -Starting Life in Another World-", "url": "https://animedekho.tv/series/rezero-starting-life-in-another-world/", "poster": "https://image.tmdb.org/t/p/w342/h25yvdgBVXnE3J3HeQpnfEKRz9O.jpg", "backdrop": "https://image.tmdb.org/t/p/w1280/ai8bVS8Suvu4ErBhmgBvtESirBY.jpg", "year": 2016, "rating": 9.4, "audio": "Hindi Dub", "runtime": 25, "genres": ["Action", "Adventure", "Anime", "Anime Times", "Comedy", "Drama", "Fantasy", "Hindi Dub", "Isekai", "Psychological", "Romance", "Suspense", "Thriller", "Time Travel"], "total": 75}, "15611": {"id": 15611, "type": "series", "title": "Overgeared", "url": "https://animedekho.tv/series/overgeared/", "poster": "https://image.tmdb.org/t/p/w342/94GLmulA9qVGsuo9kLpVKi01E2Z.jpg", "backdrop": "https://image.tmdb.org/t/p/w1280/745xqHbiUWwO51TM60MXRCR4Onm.jpg", "year": 2026, "rating": 9.3, "audio": "Multi-Audio", "runtime": 24, "genres": ["Action", "Adventure", "Anime", "Comedy", "Crunchyroll", "Fantasy", "Hindi Dub", "Tamil", "Telugu", "Video Game"], "total": 12}, "15751": {"id": 15751, "type": "series", "title": "The Laid-Off Cheat-Granting Mage Enjoys a Second Lease on Life", "url": "https://animedekho.tv/series/the-laid-off-cheat-granting-mage-enjoys-a-second-lease-on-life/", "poster": "https://image.tmdb.org/t/p/w342/rncb111IIBmIIO9I9ENW0Xc8mca.jpg", "backdrop": "https://image.tmdb.org/t/p/w1280/msusxF6ZPGnQmTGXU9iC4UJOohs.jpg", "year": 2026, "rating": 8.9, "audio": "Multi-Audio", "runtime": 24, "genres": ["Action", "Action & Adventure", "Adventure", "Animation", "Anime", "Comedy", "Crunchyroll", "Fantasy", "Hindi Dub", "Sci-Fi & Fantasy", "Slice of Life", "Tamil", "Telugu"], "total": 12}}, "ratings": {"1838": {"r": 10, "u": 1798061878}}}};
+const titles = Object.values(imported.state?.titles || {});
+const history = Object.values(imported.state?.history || {});
+const key = "anime-house-user-data-v1";
+let custom = {};
+try { custom = JSON.parse(localStorage.getItem(key) || "{}"); } catch(e) {}
+let editingId = null;
+const latest = {};
+history.forEach(h => { const id=String(h.post_id); if(!latest[id] || (h.updated||0) > (latest[id].updated||0)) latest[id]=h; });
+function baseState(t){
+ const h=latest[String(t.id)];
+ const completedEpisodes=history.filter(x=>String(x.post_id)===String(t.id)&&x.completed).length;
+ let season=h?.season ?? 1, episode=h?.episode ?? 0;
+ let watched = completedEpisodes + (h && !h.completed ? 0 : 0);
+ let done = !!(h?.completed && episode >= (t.total||0));
+ return {season,episode,watched, status:done?"completed":(h?"watching":"unstarted"), rating: imported.state?.ratings?.[t.id]?.r ?? null};
+}
+function stateFor(t){return {...baseState(t),...(custom[t.id]||{})};}
+function save(){localStorage.setItem(key,JSON.stringify(custom));}
+function progress(t,s){
+ if(s.status==="completed") return 100;
+ const total=Number(t.total)||1;
+ return Math.min(100,Math.round((Number(s.episode||0)/total)*100));
+}
+function escapeHtml(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function render(){
+ const q=document.getElementById("search").value.trim().toLowerCase();
+ const audio=document.getElementById("audioFilter").value;
+ const status=document.getElementById("statusFilter").value;
+ const sort=document.getElementById("sortFilter").value;
+ let list=titles.filter(t=>{
+  const s=stateFor(t), text=(t.title+" "+(t.genres||[]).join(" ")+" "+(t.year||"")).toLowerCase();
+  return (!q||text.includes(q))&&(!audio||t.audio===audio)&&(!status||s.status===status);
+ });
+ if(sort==="az")list.sort((a,b)=>a.title.localeCompare(b.title));
+ if(sort==="recent")list.sort((a,b)=>(latest[b.id]?.updated||0)-(latest[a.id]?.updated||0));
+ if(sort==="rating")list.sort((a,b)=>(stateFor(b).rating||0)-(stateFor(a).rating||0));
+ const grid=document.getElementById("animeGrid");
+ document.getElementById("resultCount").textContent=`${list.length} of ${titles.length} titles`;
+ grid.innerHTML=list.length?list.map(t=>{
+  const s=stateFor(t), pct=progress(t,s);
+  const poster=t.poster?`<img src="${escapeHtml(t.poster)}" alt="${escapeHtml(t.title)} poster" loading="lazy" onerror="this.remove()">`:`<div class="poster-fallback">✦</div>`;
+  const rating=s.rating!==null&&s.rating!==""?`★ ${Number(s.rating).toFixed(1)}/10`:"Not rated";
+  const statusText=s.status==="completed"?"Completed":s.status==="watching"?"Watching":"Not started";
+  return `<article class="card"><div class="poster">${poster}<span class="pill">${escapeHtml(statusText)}</span></div><div class="card-body"><h4>${escapeHtml(t.title)}</h4><div class="meta"><span>${escapeHtml(t.year||"—")}</span><span>· ${escapeHtml(t.audio||"Unknown audio")}</span><span>· ${Number(t.total)||0} eps</span></div><div class="progress-line"><i style="width:${pct}%"></i></div><div class="progress-label"><span>${s.status==="completed"?"Finished":`S${s.season} · Ep ${s.episode}`}</span><span>${pct}%</span></div><div class="rating">${rating}</div><div class="card-actions"><button class="btn" onclick="openEditor('${t.id}')">✎ Update</button><button class="btn secondary" onclick="markComplete('${t.id}')">✓ Finish</button></div></div></article>`;
+ }).join(""):`<div class="empty">No anime found. Try another search or filter.</div>`;
+ document.getElementById("animeCount").textContent=titles.length;
+ document.getElementById("episodeCount").textContent=history.filter(h=>h.completed).length;
+ document.getElementById("completedCount").textContent=titles.filter(t=>stateFor(t).status==="completed").length;
+ document.getElementById("ratedCount").textContent=titles.filter(t=>stateFor(t).rating!==null&&stateFor(t).rating!=="").length;
+}
+function openEditor(id){
+ const t=titles.find(x=>String(x.id)===String(id)); if(!t)return;
+ editingId=id; const s=stateFor(t);
+ document.getElementById("dialogTitle").textContent=t.title;
+ document.getElementById("seasonInput").value=s.season||1;
+ document.getElementById("episodeInput").value=s.episode||0;
+ document.getElementById("ratingInput").value=s.rating??"";
+ document.getElementById("statusInput").value=s.status;
+ document.getElementById("editDialog").showModal();
+}
+function markComplete(id){
+ const t=titles.find(x=>String(x.id)===String(id)); if(!t)return;
+ custom[id]={...stateFor(t),episode:Number(t.total)||0,status:"completed"};
+ save();render();
+}
+document.getElementById("editForm").addEventListener("submit",e=>{
+ e.preventDefault();if(editingId===null)return;
+ const t=titles.find(x=>String(x.id)===String(editingId));
+ const rating=document.getElementById("ratingInput").value;
+ custom[editingId]={season:Math.max(0,Number(document.getElementById("seasonInput").value)||0),episode:Math.max(0,Number(document.getElementById("episodeInput").value)||0),rating:rating===""?null:Math.min(10,Math.max(0,Number(rating))),status:document.getElementById("statusInput").value};
+ save();document.getElementById("editDialog").close();render();
+});
+document.getElementById("cancelBtn").onclick=()=>document.getElementById("editDialog").close();
+["search","audioFilter","statusFilter","sortFilter"].forEach(id=>document.getElementById(id).addEventListener(id==="search"?"input":"change",render));
+render();
+</script>
+</body></html>
